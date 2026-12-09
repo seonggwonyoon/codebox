@@ -1,0 +1,13 @@
+PASS original SHA-256; RM only four task calls; EDF scope and identical A input
+baseline  U=0.700000   through= 40   last_JTAG= 41   due= 7   on_time= 7   missed=0   UART events checked=30
+rm-a      U=0.776094   through= 52   last_JTAG= 53   due= 4   on_time= 3   missed=1   UART events checked=22
+rm-b      U=0.975000   through= 40   last_JTAG= 41   due=15   on_time=15   missed=0   UART events checked=49
+edf-a     U=0.776094   through=156   last_JTAG=161   due=15   on_time=15   missed=0   UART events checked=62
+edf-c     U=0.993402   through= 57   last_JTAG= 59   due=17   on_time=17   missed=0   UART events checked=58
+pi-off    H block=1 grant=9 wait=8 END=11 D=7 miss=1   M=[2,7)   L effective=30->30 at 9   L END=13
+pi-on     H block=1 grant=4 wait=3 END=6 D=7 miss=0   M=[6,11)   L effective=6->30 at 4   L END=13
+PASS all seven CPUlator traces
+PASS host EDF actual-C edges: deadline order, wrap comparison, ties, release, pending, miss, inactive
+edf-pi-off  jobs due<= 60: 12  missed=1  H job@10: deadline 20, END 22
+edf-pi-on   jobs due<= 60: 13  missed=0  H job@10: deadline 20, END 17
+PASS EDF priority inheritance traces
